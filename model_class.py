@@ -20,14 +20,15 @@ class SimpleModel(nn.Module):
             torch.nn.ReLU(),
             torch.nn.Linear(h, 1),
         )
+        self.criterion = torch.nn.MSELoss()
 
-    def forward(self, x, target = None):
+    def forward(self, x, target=None):
         x = self.model(x)
+        
         if target is None:
-            loss = None
-        else:
-            # We use mean square error for lose prediction
-            loss = torch.nn.MSELoss(x, target)
+            return x, None
+            
+        loss = self.criterion(x, target)
         return x, loss
 
 
